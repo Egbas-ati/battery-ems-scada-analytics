@@ -6,6 +6,14 @@ A purpose-driven portfolio project simulating a UK solar + battery energy storag
 
 *Photorealistic illustrative render embedded for GitHub display; the downloadable package also includes the 2048×1152 HD JPG. It is not a photograph of a real site.*
 
+
+
+**▶ Watch the narrated HD project presentation — professional audio explains the engineering work, methods and headline results.**
+
+https://github.com/user-attachments/assets/4fce2cc8-77e1-4646-8286-c1fb190499b9
+
+
+
 ![Animated EMS energy flow](assets/ems_energy_flow_animated.svg)
 
 > **Data honesty:** bundled SCADA telemetry, alarms and prices are synthetic and deterministic. They are calibrated to realistic ranges, not measured plant data. Real published series can be imported from NESO, Elexon and PVGIS using the documented clients in `src/battery_ems/data_sources.py`. See [`docs/data_sources.md`](docs/data_sources.md).
