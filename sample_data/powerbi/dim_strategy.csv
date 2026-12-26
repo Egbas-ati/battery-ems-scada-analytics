@@ -1,0 +1,7 @@
+strategy,strategy_name
+no_battery,No battery (solar only)
+solar_smoothing,Solar smoothing / export-limit support
+arbitrage,Price arbitrage
+peak_shaving,Peak-export shaving
+reserve,Reserve readiness
+value_stack,Combined value stacking

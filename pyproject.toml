@@ -1,0 +1,13 @@
+[build-system]
+requires=["setuptools>=68"]
+build-backend="setuptools.build_meta"
+[project]
+name="battery-ems-scada-analytics"
+version="0.1.0"
+description="Synthetic UK solar + battery EMS dispatch, SCADA analytics, SQL and Power BI-ready reporting"
+requires-python=">=3.10"
+dependencies=["pandas>=2.2","numpy>=1.26","plotly>=5.22","openpyxl>=3.1","matplotlib>=3.8"]
+[project.optional-dependencies]
+dashboard=["streamlit>=1.37"]
+[tool.setuptools.packages.find]
+where=["src"]

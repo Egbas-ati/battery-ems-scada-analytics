@@ -1,0 +1,39 @@
+-- Battery EMS & SCADA Analytics — DAX measures
+-- Create a measures table named _Measures, paste each measure, then format.
+-- Interval = 0.25 h. Adapt table/column names if your import renames them.
+
+Solar Generation MWh = SUMX(fact_telemetry, fact_telemetry[solar_mw] * 0.25)
+Charged MWh = SUMX(fact_telemetry, fact_telemetry[charge_mw] * 0.25)
+Discharged MWh = SUMX(fact_telemetry, fact_telemetry[discharge_mw] * 0.25)
+Export MWh = SUMX(fact_telemetry, fact_telemetry[export_mw] * 0.25)
+Import MWh = SUMX(fact_telemetry, fact_telemetry[import_mw] * 0.25)
+Curtailment MWh = SUMX(fact_telemetry, fact_telemetry[curtailment_mw] * 0.25)
+Throughput MWh = [Charged MWh] + [Discharged MWh]
+Equivalent Full Cycles = DIVIDE([Throughput MWh], 2 * 10)
+Apparent RTE % = DIVIDE([Discharged MWh], [Charged MWh])
+Net Value GBP = SUM(fact_telemetry[net_value_gbp])
+Energy Revenue GBP = SUM(fact_telemetry[energy_revenue_gbp])
+Reserve Revenue GBP = SUM(fact_telemetry[reserve_revenue_gbp])
+Degradation Cost GBP = SUM(fact_telemetry[degradation_cost_gbp])
+Revenue per Throughput MWh = DIVIDE([Net Value GBP], [Throughput MWh])
+Average SOC % = AVERAGE(fact_telemetry[soc_pct])
+Minimum SOC % = MIN(fact_telemetry[soc_pct])
+Maximum SOC % = MAX(fact_telemetry[soc_pct])
+Peak Export MW = MAX(fact_telemetry[export_mw])
+Peak Import MW = MAX(fact_telemetry[import_mw])
+Availability % = AVERAGE(fact_telemetry[inverter_availability])
+Data Completeness % = DIVIDE(COUNTROWS(FILTER(fact_telemetry, fact_telemetry[data_quality_flag] = "good")), COUNTROWS(fact_telemetry))
+Alarm Intervals = COUNTROWS(FILTER(fact_telemetry, fact_telemetry[alarm_code] <> ""))
+Alarm Events = COUNTROWS(fact_alarm)
+Major Alarm Events = COUNTROWS(FILTER(fact_alarm, fact_alarm[severity] = "major"))
+Alarm Duration Hours = SUM(fact_alarm[duration_h])
+Mean Alarm Duration Hours = AVERAGE(fact_alarm[duration_h])
+Average Charge Price GBP MWh = DIVIDE(SUMX(fact_telemetry, fact_telemetry[grid_price_gbp_mwh] * fact_telemetry[charge_mw]), SUM(fact_telemetry[charge_mw]))
+Average Discharge Price GBP MWh = DIVIDE(SUMX(fact_telemetry, fact_telemetry[grid_price_gbp_mwh] * fact_telemetry[discharge_mw]), SUM(fact_telemetry[discharge_mw]))
+Price Capture Spread GBP MWh = [Average Discharge Price GBP MWh] - [Average Charge Price GBP MWh]
+Net Grid Carbon tCO2e = SUMX(fact_telemetry, (fact_telemetry[import_mw] - fact_telemetry[export_mw]) * 0.25 * fact_telemetry[carbon_intensity_g_kwh]) / 1000
+Reserve Ready MW Avg = AVERAGE(fact_telemetry[reserve_ready_mw])
+Max Container Temp C = MAX(fact_telemetry[container_temp_c])
+SOH End % = CALCULATE(MAX(fact_telemetry[soh_pct]), FILTER(fact_telemetry, fact_telemetry[timestamp] = MAX(fact_telemetry[timestamp])))
+Daily Net Value GBP = SUM(fact_daily_kpi[net_value_gbp])
+Rolling 7D Net Value GBP = CALCULATE([Daily Net Value GBP], DATESINPERIOD(dim_date[date], MAX(dim_date[date]), -7, DAY))

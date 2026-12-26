@@ -1,0 +1,7 @@
+asset_id,asset_type
+BESS-01,battery_system
+BESS-C01,battery_container
+BESS-C02,battery_container
+BESS-C03,battery_container
+BESS-C04,battery_container
+PCS-02,power_conversion_system
