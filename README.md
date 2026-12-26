@@ -4,7 +4,7 @@ A purpose-driven portfolio project simulating a UK solar + battery energy storag
 
 ![Battery EMS and SCADA hero](assets/battery_ems_scada_hero.svg)
 
-*Illustrative visual. The repository also contains a 2048×1152 photorealistic hero render (`assets/battery_ems_scada_hero.jpg`), used first by the dashboard. It is not a photograph of a real site.*
+*Illustrative visual. The downloadable project package also contains a 2048×1152 photorealistic hero render, used first by the dashboard when present. It is not a photograph of a real site.*
 
 ![Animated EMS energy flow](assets/ems_energy_flow_animated.svg)
 
